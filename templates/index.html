@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PhishGuard – AI Scam Detector</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Exo+2:wght@300;600;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+  <div class="scanline"></div>
+  <div class="grid-bg"></div>
+
+  <header>
+    <div class="logo">
+      <span class="shield">🛡</span>
+      <span class="brand">Phish<span class="accent">Guard</span></span>
+    </div>
+    <div class="tagline">AI-Powered Phishing & Scam Detection</div>
+    <div class="model-badges" id="modelBadges">
+      <span class="badge">Naive Bayes</span>
+      <span class="badge">SVM</span>
+      <span class="badge">Random Forest</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="input-section">
+      <label class="input-label">PASTE MESSAGE TO ANALYZE</label>
+      <textarea id="messageInput" placeholder="Paste any suspicious email, SMS, or text message here...&#10;&#10;Example: 'Congratulations! You've won $1,000,000. Click here to claim your prize!'"
+        spellcheck="false"></textarea>
+      <div class="btn-row">
+        <button class="btn-analyze" id="analyzeBtn" onclick="analyzeMessage()">
+          <span class="btn-icon">⚡</span> ANALYZE MESSAGE
+        </button>
+        <button class="btn-clear" onclick="clearAll()">✕ CLEAR</button>
+        <button class="btn-sample phishing" onclick="loadSample('phishing')">Load Phishing Sample</button>
+        <button class="btn-sample legit" onclick="loadSample('legit')">Load Legit Sample</button>
+      </div>
+    </section>
+
+    <section class="result-section" id="resultSection" style="display:none">
+
+      <!-- Verdict Banner -->
+      <div class="verdict-banner" id="verdictBanner">
+        <div class="verdict-icon" id="verdictIcon"></div>
+        <div class="verdict-text">
+          <div class="verdict-title" id="verdictTitle"></div>
+          <div class="verdict-sub" id="verdictSub"></div>
+        </div>
+        <div class="risk-meter">
+          <div class="risk-label">RISK SCORE</div>
+          <div class="risk-value" id="riskValue">0</div>
+          <div class="risk-bar-wrap">
+            <div class="risk-bar" id="riskBar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Model Results -->
+      <div class="section-title">MODEL CONSENSUS</div>
+      <div class="model-cards" id="modelCards"></div>
+
+      <!-- Feature Analysis -->
+      <div class="section-title">THREAT INDICATORS</div>
+      <div class="features-grid" id="featuresGrid"></div>
+
+    </section>
+  </main>
+
+  <div class="loader" id="loader" style="display:none">
+    <div class="loader-ring"></div>
+    <div class="loader-text">ANALYZING THREAT VECTORS...</div>
+  </div>
+
+  <footer>
+    <span>PhishGuard v1.0 &nbsp;|&nbsp; Naive Bayes · SVM · Random Forest &nbsp;|&nbsp; Built with Python + Flask + scikit-learn</span>
+  </footer>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
